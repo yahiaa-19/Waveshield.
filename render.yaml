@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: waveshield-ingress
+    runtime: docker
+    dockerfilePath: ./apps/ingress-api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: INGRESS_API_KEY
+        sync: false
+      - key: CORS_ORIGIN_INGRESS_API
+        sync: false
+      - key: FIVEM_USER_AGENT
+        value: AYZNNNISTHEBEST
+      - key: WS_USER_AGENT
+        value: WaveShield_Server
+      - key: ANTI_CRACK_WEBHOOK_URL
+        value: ""
+      - key: SERVERS_AUTH_WEBHOOK_URL
+        value: ""
+      - key: SERVERS_BAN_WEBHOOK_URL
+        value: ""
+
+  - type: web
+    name: waveshield-server
+    runtime: docker
+    dockerfilePath: ./apps/server/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: TOKEN_SECRET_KEY
+        sync: false
+      - key: INGRESS_API_KEY
+        sync: false
+      - key: CORS_ORIGIN_SERVER_APP
+        sync: false
+      - key: INGRESS_API_URL
+        sync: false
+      - key: INGRESS_API_WEBSOCKET_URL
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_OWNER_ID
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        value: ""
+      - key: DISCORD_GUILD_ID
+        value: ""
